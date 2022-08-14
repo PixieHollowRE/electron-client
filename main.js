@@ -124,7 +124,9 @@ function setupZonePresence(zoneId, penguinName) {
         955: 'Puffle Launch',
         956: 'Bits & Bolts',
         998: 'Card Jitsu',
-        951: 'Sensei'
+        951: 'Sensei',
+        211: 'Everyday Phoning Facility',
+        323: 'EPF Command Room'
     }
 
     var roomIdToImage = {
@@ -144,7 +146,9 @@ function setupZonePresence(zoneId, penguinName) {
         955: 'puffle_launch',
         956: 'bits-and-bolts',
         998: 'card_jitsu_deck',
-        951: 'sensei'
+        951: 'sensei',
+        211: 'everyday_phoning_facility',
+        323: 'epf_command_room_2010_2'
     }
 
     rpc.setActivity({
