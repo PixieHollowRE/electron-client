@@ -1,7 +1,7 @@
 /*
 
-    Sunrise Games's Downloadable Client
-    Copyright (C) 2021 Rocket<sunrise.games>
+    World of Cars Sunrise's Downloadable Client
+    Copyright (C) 2923 Rocket<sunrise.games>
 
     This program is free software: you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
@@ -27,14 +27,13 @@ const { autoUpdater } = require('electron-updater');
 
 const DiscordRPC = require('discord-rpc');
 
-const aboutMessage = `Sunrise Games Client v${app.getVersion()}
+const aboutMessage = `World of Cars Sunrise Client v${app.getVersion()}
 Based off the Coastal Freeze client.`;
 
 const startTimestamp = new Date();
 
 const buttons = [
-    { label: 'Legacy', url: 'https://legacy.waddle.sunrise.games' },
-    { label: 'Modern', url: 'https://modern.waddle.sunrise.games' }
+    { label: 'Discord', url: 'https://discord.gg/3M5SwEybWW' }
 ]
 
 /**
@@ -98,65 +97,27 @@ function loadPage(webPage) {
 
 function setDiscordPresence() {
     rpc.setActivity({
-        details: isLegacyPenguin() ? 'Legacy Club Penguin' : 'Modern Club Penguin',
-        state: 'Logging in...',
+        details: 'World of Cars',
+        state: 'Driving around', // 'Logging in...',
         startTimestamp,
-        largeImageKey: 'icon',
+        largeImageKey: 'woc-test',
         buttons: buttons
     }).catch(console.error);
 }
 
-function setupZonePresence(zoneId, penguinName) {
+function setupZonePresence(zoneId, carName) {
     var roomIdToName = {
-        100: 'Town Center',
-        110: 'Coffee Shop',
-        111: 'Book Room',
-        120: 'Night Club',
-        121: isLegacyPenguin() ? 'Dance Lounge' : 'Arcade',
-        952: 'Dance Contest',
-        900: 'Astro Barrier',
-        909: 'Thin Ice',
-        320: 'Dojo',
-        130: isLegacyPenguin() ? 'Gift Shop' : 'Clothes Shop',
-        959: 'Smoothie Smash',
-        300: 'The Plaza',
-        310: 'Pet Shop',
-        955: 'Puffle Launch',
-        956: 'Bits & Bolts',
-        998: 'Card Jitsu',
-        951: 'Sensei',
-        211: 'Everyday Phoning Facility',
-        323: 'EPF Command Room'
     }
 
     var roomIdToImage = {
-        100: isLegacyPenguin() ? 'town_2006_ice_rink' : 'town_2012_ice_rink',
-        110: isLegacyPenguin() ? 'coffee_shop_as2' : 'coffee_shop_2012',
-        111: isLegacyPenguin() ? 'book_room_2005' : 'book_room_2012',
-        120: isLegacyPenguin() ? 'night_club_as2' : 'dance_club_july_2014',
-        121: isLegacyPenguin() ? 'dance_lounge_2006' : 'arcade',
-        952: 'dance_contest_logo',
-        900: 'astrobarrierstartscreennewfont',
-        909: 'thin_ice',
-        320: isLegacyPenguin() ? 'dojo_2009' : 'dojo_2013',
-        130: isLegacyPenguin() ? 'gift_shop_2009': 'clothes_shop',
-        959: 'ss_game_menu',
-        300: isLegacyPenguin() ? 'plaza_before_2012' : 'plaza08july2015',
-        310: isLegacyPenguin() ? 'pet_shop_2010' : 'pet_shop_2014',
-        955: 'puffle_launch',
-        956: 'bits-and-bolts',
-        998: 'card_jitsu_deck',
-        951: 'sensei',
-        211: 'everyday_phoning_facility',
-        323: 'epf_command_room_2010_2'
     }
 
     rpc.setActivity({
-        details: penguinName,
-        state: roomIdToName[zoneId] || 'Waddling',
+        details: carName,
+        state: roomIdToName[zoneId] || 'Driving around',
         startTimestamp,
-        largeImageKey: roomIdToImage[zoneId] || 'icon',
-        largeImageText: isLegacyPenguin() ? 'Legacy Club Penguin' : 'Modern Club Penguin',
+        largeImageKey: roomIdToImage[zoneId] || 'woc-test',
+        largeImageText: 'World of Cars',
         buttons: buttons
     }).catch(console.error);
 }
@@ -234,14 +195,6 @@ function createMenu() {
             {
                 label: 'Log Out',
                 click: () => createLoadingScreen()
-            },
-            {
-                label: 'Legacy',
-                click: () => loadPage('https://legacy.waddle.sunrise.games')
-            },
-            {
-                label: 'Modern',
-                click: () => loadPage('https://modern.waddle.sunrise.games')
             }
             ]
         }));
@@ -271,14 +224,6 @@ function createMenu() {
                 mainWindow.webContents.audioMuted = !mainWindow.webContents.audioMuted;
                 mainWindow.webContents.send('muted', mainWindow.webContents.audioMuted);
             }
-        }));
-        fsmenu.append(new MenuItem({
-            'label': 'Legacy',
-            click: () => loadPage('https://legacy.waddle.sunrise.games')
-        }));
-        fsmenu.append(new MenuItem({
-            'label': 'Modern',
-            click: () => loadPage('https://modern.waddle.sunrise.games')
         }));
         fsmenu.append(new MenuItem({
             label: 'Log Out',
@@ -312,21 +257,7 @@ function createWindow() {
     })
     registerKeys()
     Menu.setApplicationMenu(createMenu());
-    mainWindow.loadURL('http://localhost/');
-    // mainWindow.loadURL('http://localhost/as3/');
-    // mainWindow.loadURL('https://modern.waddle.sunrise.games');
-}
-
-function isLegacyPenguin() {
-    let currentURL = mainWindow.webContents.getURL();
-
-    if (currentURL.includes('legacy.waddle') || currentURL == 'http://localhost/') {
-        // This is the Legacy client.
-        return true;
-    }
-
-    // Assume this is the Modern client.
-    return false;
+    mainWindow.loadURL('http://localhost/site/play/login.html');
 }
 
 /**
