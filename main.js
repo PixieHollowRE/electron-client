@@ -1,7 +1,6 @@
 /*
-
-    World of Cars Sunrise's Downloadable Client
-    Copyright (C) 2923 Rocket<sunrise.games>
+    The World of Cars Online's Downloadable Client
+    Copyright (C) 2023 Rocket<sunrise.games>
 
     This program is free software: you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
@@ -27,7 +26,7 @@ const { autoUpdater } = require('electron-updater');
 
 const DiscordRPC = require('discord-rpc');
 
-const aboutMessage = `World of Cars Sunrise Client v${app.getVersion()}
+const aboutMessage = `The World of Cars Online Client v${app.getVersion()}
 Based off the Coastal Freeze client.`;
 
 const startTimestamp = new Date();
@@ -97,7 +96,7 @@ function loadPage(webPage) {
 
 function setDiscordPresence() {
     rpc.setActivity({
-        details: 'World of Cars',
+        details: 'The World of Cars Online',
         state: 'Driving around', // 'Logging in...',
         startTimestamp,
         largeImageKey: 'woc-test',
@@ -117,7 +116,7 @@ function setupZonePresence(zoneId, carName) {
         state: roomIdToName[zoneId] || 'Driving around',
         startTimestamp,
         largeImageKey: roomIdToImage[zoneId] || 'woc-test',
-        largeImageText: 'World of Cars',
+        largeImageText: 'The World of Cars Online',
         buttons: buttons
     }).catch(console.error);
 }
