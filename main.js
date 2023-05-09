@@ -256,7 +256,7 @@ function createWindow() {
     })
     registerKeys()
     Menu.setApplicationMenu(createMenu());
-    mainWindow.loadURL('http://localhost/site');
+    mainWindow.loadURL('http://localhost');
 }
 
 /**
