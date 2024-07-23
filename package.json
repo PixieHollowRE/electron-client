@@ -1,25 +1,18 @@
 {
 	"name": "sunrisegames",
-	"version": "1.1.1",
+	"version": "1.0.0",
 	"description": "Sunrise Games Downloadable Client",
-	"productName": "Sunrise Games",
+	"productName": "World of Cars Online",
 	"main": "main.js",
 	"scripts": {
 		"start": "electron .",
-		"make-win-publish": "electron-builder build --win --publish always"
+		"make-win-publish": "electron-builder build --win"
 	},
-	"repository": "https://github.com/rocketprogrammer/client",
+	"repository": "https://gitlab.com/sunrisemmos/clubpenguin/client",
 	"keywords": [
-		"club penguin"
+		"world of cars"
 	],
 	"build": {
-		"publish": [
-			{
-				"provider": "github",
-				"owner": "rocketprogrammer",
-				"repo": "client"
-			}
-		],
 		"appId": "net.sunrisegames.client",
 		"mac": {
 			"asar": false,
@@ -118,12 +111,12 @@
 	"author": "Sunrise Games <support@sunrise.games> (https://sunrise.games)",
 	"license": "CC0-1.0",
 	"devDependencies": {
-		"electron": "^11.1.1",
-		"electron-builder": "^23.3.3"
+		"electron": "^31.2.1",
+		"electron-builder": "^24.13.3"
 	},
 	"dependencies": {
 		"discord-rpc": "^4.0.1",
-		"electron-updater": "^5.2.1",
-		"ini": ">=3.0.0"
+		"electron-updater": "^6.2.1",
+		"ini": ">=4.1.3"
 	}
 }

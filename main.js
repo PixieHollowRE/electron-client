@@ -1,6 +1,6 @@
 /*
     The World of Cars Online's Downloadable Client
-    Copyright (C) 2023 Rocket<sunrise.games>
+    Copyright (C) 2024 Rocket<sunrise.games>
 
     This program is free software: you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
@@ -256,7 +256,7 @@ function createWindow() {
     })
     registerKeys()
     Menu.setApplicationMenu(createMenu());
-    mainWindow.loadURL('http://localhost');
+    mainWindow.loadURL('https://woc.sunrise.games');
 }
 
 /**
