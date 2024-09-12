@@ -19,6 +19,7 @@
 /**
  * Modules and variables
  */
+const { app, dialog, BrowserWindow, Menu, MenuItem, ipcMain, nativeTheme, globalShortcut } = require('electron')
 const path = require('path')
 
 const { autoUpdater } = require('electron-updater');
