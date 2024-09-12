@@ -19,7 +19,6 @@
 /**
  * Modules and variables
  */
-const { app, dialog, BrowserWindow, Menu, MenuItem, ipcMain, nativeTheme, globalShortcut, session } = require('electron')
 const path = require('path')
 
 const { autoUpdater } = require('electron-updater');
@@ -213,7 +212,8 @@ function createMenu() {
             label: 'Fullscreen (Toggle)',
             accelerator: 'CmdOrCtrl+F',
             click: () => {
-                mainWindow.setFullScreen(!mainWindow.isFullScreen());
+                BrowserWindow.getFocusedWindow().setResizable(true);
+                BrowserWindow.getFocusedWindow().setFullScreen(!BrowserWindow.getFocusedWindow().isFullScreen());
             }
         }));
         fsmenu.append(new MenuItem({
