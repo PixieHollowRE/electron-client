@@ -257,7 +257,7 @@ function createWindow() {
     })
     registerKeys()
     Menu.setApplicationMenu(createMenu());
-    mainWindow.loadURL('https://woc.sunrise.games');
+    mainWindow.loadURL(app.isPackaged ? 'https://woc.sunrise.games': 'http://localhost');
 }
 
 /**
