@@ -65,11 +65,18 @@ switch (process.platform) {
         app.commandLine.appendSwitch('no-sandbox');
         break
     case 'darwin':
-        pluginName = 'flash/mac/PepperFlashPlayer.plugin'
-        break
-}
+        switch (process.arch) {
+            case 'x64':
+                pluginName = 'flash/mac/PepperFlashPlayer.plugin'
+                break
+            default:
+                console.log(`You are attempting to run with unsupported architecture "${process.arch}".  You need to install an x64 version of Node to run.`);
+                app.exit(1);
+            }
+        }
 app.commandLine.appendSwitch('ppapi-flash-path', path.join(__dirname, pluginName));
 app.commandLine.appendSwitch('disable-http-cache');
+
 
 /**
  * Activates Discord Rich Presence
@@ -179,16 +186,16 @@ function createMenu() {
                 label: 'Fullscreen (Toggle)',
                 accelerator: 'CmdOrCtrl+F',
                 click: () => {
-                    mainWindow.setFullScreen(!mainWindow.isFullScreen());
-                    mainWindow.webContents.send('fullscreen', mainWindow.isFullScreen());
+                    BrowserWindow.getFocusedWindow().setResizable(true);
+                    BrowserWindow.getFocusedWindow().setFullScreen(!BrowserWindow.getFocusedWindow().isFullScreen());
                 }
             },
             {
                 label: 'Mute Audio (Toggle)',
                 accelerator: 'CmdOrCtrl+M',
                 click: () => {
-                    mainWindow.webContents.audioMuted = !mainWindow.webContents.audioMuted;
-                    mainWindow.webContents.send('muted', mainWindow.webContents.audioMuted);
+                    BrowserWindow.getFocusedWindow().audioMuted = !BrowserWindow.getFocusedWindow().audioMuted;
+                    BrowserWindow.getFocusedWindow().send('muted', BrowserWindow.getFocusedWindow().audioMuted);
                 }
             },
             {
@@ -221,8 +228,8 @@ function createMenu() {
             label: 'Mute Audio (Toggle)',
             accelerator: 'CmdOrCtrl+M',
             click: () => {
-                mainWindow.webContents.audioMuted = !mainWindow.webContents.audioMuted;
-                mainWindow.webContents.send('muted', mainWindow.webContents.audioMuted);
+                BrowserWindow.getFocusedWindow().audioMuted = !BrowserWindow.getFocusedWindow().audioMuted;
+                BrowserWindow.getFocusedWindow().send('muted', BrowserWindow.getFocusedWindow().audioMuted);
             }
         }));
         fsmenu.append(new MenuItem({
@@ -266,7 +273,7 @@ function createWindow() {
  */
 function registerKeys() {
     globalShortcut.register('CmdOrCtrl+Shift+I', () => {
-        mainWindow.webContents.openDevTools();
+        BrowserWindow.getFocusedWindow().webContents.openDevTools();
     })
 }
 
@@ -304,7 +311,7 @@ app.whenReady().then(() => {
 
 app.on('window-all-closed', () => {
     if (updateAv) autoUpdater.quitAndInstall();
-    if (process.platform !== 'darwin') app.quit();
+    app.quit();
 });
 
 /**
