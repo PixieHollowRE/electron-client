@@ -18,7 +18,7 @@
 			"asar": false,
 			"target": "dmg",
 			"category": "public.app-category.games",
-			"icon": "icons/macOS/mac_os_icon.icns",
+			"icon": "assets/icon_mac.png",
 			"files": [
 				"**/*",
 				"!**/flash/{windows, linux}",
