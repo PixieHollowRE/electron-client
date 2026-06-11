@@ -20,7 +20,7 @@ build:win:
     - npm ci --omit=optional
     - npx electron-builder build --win --x64 --ia32 --publish never
   artifacts:
-    name: "pixiehollow-win-$CI_COMMIT_SHORT_SHA"
+    name: "$CI_COMMIT_REF_SLUG-win-$CI_COMMIT_SHORT_SHA"
     paths:
       - dist/*.exe
       - dist/*.exe.blockmap
@@ -51,7 +51,7 @@ build:mac:
     - export CSC_IDENTITY_AUTO_DISCOVERY=false
     - npx electron-builder build --mac --x64 --publish never
   artifacts:
-    name: "pixiehollow-mac-$CI_COMMIT_SHORT_SHA"
+    name: "$CI_COMMIT_REF_SLUG-mac-$CI_COMMIT_SHORT_SHA"
     paths:
       - dist/*.dmg
       - dist/*.dmg.blockmap
