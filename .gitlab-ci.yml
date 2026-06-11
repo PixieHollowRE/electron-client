@@ -17,7 +17,7 @@ build:win:
       - node_modules/
       - .cache/
   script:
-    - npm ci
+    - npm ci --omit=optional
     - npx electron-builder build --win --x64 --ia32 --publish never
   artifacts:
     name: "$CI_COMMIT_REF_SLUG-win-$CI_COMMIT_SHORT_SHA"
@@ -47,7 +47,8 @@ build:mac:
     - nvm use 16
     - node --version
   script:
-    - npm ci
+    - npm ci --omit=optional
+    - npm install --no-save --ignore-scripts dmg-license
     - export CSC_IDENTITY_AUTO_DISCOVERY=false
     - npx electron-builder build --mac --x64 --publish never
   artifacts:
