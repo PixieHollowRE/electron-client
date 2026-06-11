@@ -19,7 +19,7 @@
 /**
  * Modules and variables
  */
-const { app, dialog, BrowserWindow, Menu, MenuItem, ipcMain, nativeTheme, globalShortcut } = require('electron')
+const { app, dialog, BrowserWindow, Menu, MenuItem, ipcMain, nativeTheme, globalShortcut, session } = require('electron')
 const path = require('path')
 
 const { autoUpdater } = require('electron-updater');
@@ -258,7 +258,7 @@ function createWindow() {
             preload: path.join(__dirname, './preload.js'),
             plugins: true,
             nodeIntegration: false,
-            webSecurity: false,
+            webSecurity: true,
             contextIsolation: false
         }
     })
@@ -297,6 +297,10 @@ autoUpdater.on('update-downloaded', () => {
  */
 
 app.whenReady().then(() => {
+    session.defaultSession.setPermissionRequestHandler((webContents, permission, callback) => {
+        callback(false);
+    });
+    session.defaultSession.setPermissionCheckHandler(() => false);
     createLoadingScreen()
     autoUpdater.checkForUpdatesAndNotify();
     app.on('activate', () => {
