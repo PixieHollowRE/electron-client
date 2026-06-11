@@ -2,7 +2,7 @@
 	"name": "sunrisegames",
 	"version": "1.0.0",
 	"description": "Sunrise Games Downloadable Client",
-	"productName": "World of Cars Online",
+	"productName": "Pixie Hollow",
 	"main": "main.js",
 	"scripts": {
 		"start": "electron .",
@@ -10,7 +10,7 @@
 	},
 	"repository": "https://gitlab.com/sunrisemmos/clubpenguin/client",
 	"keywords": [
-		"world of cars"
+		"pixie hollow"
 	],
 	"build": {
 		"appId": "net.sunrisegames.client",
