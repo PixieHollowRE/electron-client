@@ -258,7 +258,7 @@ function createWindow() {
             preload: path.join(__dirname, './preload.js'),
             plugins: true,
             nodeIntegration: false,
-            webSecurity: true,
+            webSecurity: false,
             contextIsolation: false
         }
     })
