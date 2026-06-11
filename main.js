@@ -1,6 +1,6 @@
 /*
-    The World of Cars Online's Downloadable Client
-    Copyright (C) 2024 Rocket<sunrise.games>
+    Pixie Hollow's Downloadable Client
+    Copyright (C) 2026 Rocket<sunrise.games>
 
     This program is free software: you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
@@ -26,7 +26,7 @@ const { autoUpdater } = require('electron-updater');
 
 const DiscordRPC = require('discord-rpc');
 
-const aboutMessage = `The World of Cars Online Client v${app.getVersion()}
+const aboutMessage = `Pixie Hollow Client v${app.getVersion()}
 Based off the Coastal Freeze client.`;
 
 const startTimestamp = new Date();
@@ -103,15 +103,15 @@ function loadPage(webPage) {
 
 function setDiscordPresence() {
     rpc.setActivity({
-        details: 'The World of Cars Online',
-        state: 'Driving around', // 'Logging in...',
+        details: 'Pixie Hollow',
+        state: 'Exploring Pixie Hollow', // 'Logging in...',
         startTimestamp,
-        largeImageKey: 'woc-test',
+        largeImageKey: 'pixie-hollow',
         buttons: buttons
     }).catch(console.error);
 }
 
-function setupZonePresence(zoneId, carName) {
+function setupZonePresence(zoneId, fairyName) {
     var roomIdToName = {
     }
 
@@ -119,11 +119,11 @@ function setupZonePresence(zoneId, carName) {
     }
 
     rpc.setActivity({
-        details: carName,
-        state: roomIdToName[zoneId] || 'Driving around',
+        details: fairyName,
+        state: roomIdToName[zoneId] || 'Exploring Pixie Hollow',
         startTimestamp,
-        largeImageKey: roomIdToImage[zoneId] || 'woc-test',
-        largeImageText: 'The World of Cars Online',
+        largeImageKey: roomIdToImage[zoneId] || 'pixie-hollow',
+        largeImageText: 'Pixie Hollow',
         buttons: buttons
     }).catch(console.error);
 }
@@ -264,7 +264,7 @@ function createWindow() {
     })
     registerKeys()
     Menu.setApplicationMenu(createMenu());
-    mainWindow.loadURL(app.isPackaged ? 'https://woc.sunrise.games': 'http://localhost');
+    mainWindow.loadURL(app.isPackaged ? 'https://pixie-hollow.sunrise.games': 'http://localhost');
 }
 
 /**
