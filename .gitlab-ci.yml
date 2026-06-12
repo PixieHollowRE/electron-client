@@ -46,6 +46,7 @@ build:mac:
     - nvm install 16
     - nvm use 16
     - node --version
+    - python3 -m pip install --break-system-packages biplist || pip3 install biplist
   script:
     - npm ci --omit=optional
     - npm install --no-save --ignore-scripts dmg-license
