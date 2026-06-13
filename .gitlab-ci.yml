@@ -31,6 +31,33 @@ build:win:
     - if: '$CI_PIPELINE_SOURCE == "web"'
     - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
 
+build:linux:
+  stage: build
+  image: electronuserland/builder:16
+  tags:
+    - saas-linux-medium-amd64
+  cache:
+    key: "linux-$CI_COMMIT_REF_SLUG"
+    paths:
+      - node_modules/
+      - .cache/
+  before_script:
+    - apt-get update && apt-get install -y --no-install-recommends snapcraft
+  script:
+    - npm ci --omit=optional
+    - npx electron-builder build --linux --x64 --ia32 --publish never
+  artifacts:
+    name: "$CI_COMMIT_REF_SLUG-linux-$CI_COMMIT_SHORT_SHA"
+    paths:
+      - dist/*.deb
+      - dist/*.AppImage
+      - dist/*.snap
+    expire_in: 30 days
+  rules:
+    - if: '$CI_COMMIT_TAG'
+    - if: '$CI_PIPELINE_SOURCE == "web"'
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+
 build:mac:
   stage: build
   tags:
@@ -46,26 +73,10 @@ build:mac:
     - nvm install 16
     - nvm use 16
     - node --version
-    - brew list create-dmg >/dev/null 2>&1 || brew install create-dmg
   script:
     - npm ci --omit=optional
     - export CSC_IDENTITY_AUTO_DISCOVERY=false
-    - npx electron-builder build --mac --x64 --dir --publish never
-    - APP=$(ls -d dist/mac/*.app | head -n1)
-    - VERSION=$(node -p "require('./package.json').version")
-    - rm -f "dist/Pixie Hollow-$VERSION.dmg"
-    - |
-      create-dmg \
-        --volname "Pixie Hollow $VERSION" \
-        --background "assets/background/macos_bg.png" \
-        --window-pos 200 120 \
-        --window-size 787 472 \
-        --icon-size 128 \
-        --icon "$(basename "$APP")" 197 330 \
-        --app-drop-link 590 330 \
-        --hdiutil-quiet \
-        "dist/Pixie Hollow-$VERSION.dmg" \
-        "$APP"
+    - npx electron-builder build --mac --x64 --publish never
   artifacts:
     name: "$CI_COMMIT_REF_SLUG-mac-$CI_COMMIT_SHORT_SHA"
     paths:
