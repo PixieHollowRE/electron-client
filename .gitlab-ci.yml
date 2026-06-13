@@ -46,24 +46,30 @@ build:mac:
     - nvm install 16
     - nvm use 16
     - node --version
-    - which python3 && python3 --version
-    - python3 -m pip install --break-system-packages biplist || python3 -m pip install --user biplist || pip3 install biplist
-    - python3 -c "import biplist; print('biplist OK', biplist.__file__)"
+    - brew list create-dmg >/dev/null 2>&1 || brew install create-dmg
   script:
     - npm ci --omit=optional
-    - npm install --no-save --ignore-scripts dmg-license
-    - sed -i.bak 's/filesystem = \["APFS"\]/filesystem = ["HFS+", "-fsargs", "-c c=64,a=16,e=16"]/' node_modules/dmg-builder/out/dmg.js
-    - grep -n 'filesystem =' node_modules/dmg-builder/out/dmg.js
     - export CSC_IDENTITY_AUTO_DISCOVERY=false
-    - export DEBUG=electron-builder
-    - export PYTHON_PATH="$(which python3)"
-    - npx electron-builder build --mac --x64 --publish never
+    - npx electron-builder build --mac --x64 --dir --publish never
+    - APP=$(ls -d dist/mac/*.app | head -n1)
+    - VERSION=$(node -p "require('./package.json').version")
+    - rm -f "dist/Pixie Hollow-$VERSION.dmg"
+    - |
+      create-dmg \
+        --volname "Pixie Hollow $VERSION" \
+        --background "assets/background/macos_bg.png" \
+        --window-pos 200 120 \
+        --window-size 787 472 \
+        --icon-size 128 \
+        --icon "$(basename "$APP")" 197 330 \
+        --app-drop-link 590 330 \
+        --hdiutil-quiet \
+        "dist/Pixie Hollow-$VERSION.dmg" \
+        "$APP"
   artifacts:
     name: "$CI_COMMIT_REF_SLUG-mac-$CI_COMMIT_SHORT_SHA"
     paths:
       - dist/*.dmg
-      - dist/*.dmg.blockmap
-      - dist/latest-mac.yml
     expire_in: 30 days
   rules:
     - if: '$CI_COMMIT_TAG'

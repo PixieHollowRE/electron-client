@@ -5,8 +5,7 @@
 	"productName": "Pixie Hollow",
 	"main": "main.js",
 	"scripts": {
-		"start": "electron .",
-		"make-win-publish": "electron-builder build --win"
+		"start": "electron ."
 	},
 	"repository": "https://gitlab.com/sunrisemmos/clubpenguin/client",
 	"keywords": [
@@ -34,26 +33,6 @@
 				"!**/{__pycache__,thumbs.db,.flowconfig,.idea,.vs,.nyc_output}",
 				"!**/{appveyor.yml,.travis.yml,circle.yml}",
 				"!**/{npm-debug.log,yarn.lock,.yarn-integrity,.yarn-metadata.json}"
-			]
-		},
-		"dmg": {
-			"background": "assets/background/macos_bg.png",
-			"window": {
-				"width": 787,
-				"height": 472
-			},
-			"contents": [
-				{
-					"x": 197,
-					"y": 330,
-					"type": "file"
-				},
-				{
-					"x": 590,
-					"y": 330,
-					"type": "link",
-					"path": "/Applications"
-				}
 			]
 		},
 		"linux": {
@@ -95,7 +74,7 @@
 				"!**/{appveyor.yml,.travis.yml,circle.yml}",
 				"!**/{npm-debug.log,yarn.lock,.yarn-integrity,.yarn-metadata.json}"
 			],
-			"icon": "icons/linux/"
+			"icon": "assets/icon_mac.png"
 		},
 		"win": {
 			"asar": false,
