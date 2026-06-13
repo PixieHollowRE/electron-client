@@ -13,6 +13,7 @@
 	],
 	"build": {
 		"appId": "net.sunrisegames.client",
+		"npmRebuild": false,
 		"mac": {
 			"asar": false,
 			"target": "dmg",
