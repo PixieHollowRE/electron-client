@@ -46,11 +46,15 @@ build:mac:
     - nvm install 16
     - nvm use 16
     - node --version
-    - python3 -m pip install --break-system-packages biplist || pip3 install biplist
+    - which python3 && python3 --version
+    - python3 -m pip install --break-system-packages biplist || python3 -m pip install --user biplist || pip3 install biplist
+    - python3 -c "import biplist; print('biplist OK', biplist.__file__)"
   script:
     - npm ci --omit=optional
     - npm install --no-save --ignore-scripts dmg-license
     - export CSC_IDENTITY_AUTO_DISCOVERY=false
+    - export DEBUG=electron-builder
+    - export PYTHON_PATH="$(which python3)"
     - npx electron-builder build --mac --x64 --publish never
   artifacts:
     name: "$CI_COMMIT_REF_SLUG-mac-$CI_COMMIT_SHORT_SHA"
