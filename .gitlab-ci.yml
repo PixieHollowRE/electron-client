@@ -75,7 +75,7 @@ build:mac:
     - node --version
   script:
     - npm ci --omit=optional
-      - npm install --no-save --ignore-scripts dmg-license
+    - npm install --no-save --ignore-scripts dmg-license
     - export CSC_IDENTITY_AUTO_DISCOVERY=false
     - npx electron-builder build --mac --x64 --publish never
   artifacts:
