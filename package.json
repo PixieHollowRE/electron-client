@@ -36,24 +36,7 @@
 			]
 		},
 		"dmg": {
-			"background": "assets/background/macos_bg.png",
-			"window": {
-				"width": 787,
-				"height": 472
-			},
-			"contents": [
-				{
-					"x": 197,
-					"y": 330,
-					"type": "file"
-				},
-				{
-					"x": 590,
-					"y": 330,
-					"type": "link",
-					"path": "/Applications"
-				}
-			]
+			"background": "assets/background/macos_bg.png"
 		},
 		"linux": {
 			"asar": false,
