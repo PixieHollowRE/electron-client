@@ -52,6 +52,8 @@ build:mac:
   script:
     - npm ci --omit=optional
     - npm install --no-save --ignore-scripts dmg-license
+    - sed -i.bak 's/filesystem = \["APFS"\]/filesystem = ["HFS+", "-fsargs", "-c c=64,a=16,e=16"]/' node_modules/dmg-builder/out/dmg.js
+    - grep -n 'filesystem =' node_modules/dmg-builder/out/dmg.js
     - export CSC_IDENTITY_AUTO_DISCOVERY=false
     - export DEBUG=electron-builder
     - export PYTHON_PATH="$(which python3)"
