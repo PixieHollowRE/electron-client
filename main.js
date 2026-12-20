@@ -209,8 +209,11 @@ function createMenu() {
                 label: 'Mute Audio (Toggle)',
                 accelerator: 'CmdOrCtrl+M',
                 click: () => {
-                    BrowserWindow.getFocusedWindow().audioMuted = !BrowserWindow.getFocusedWindow().audioMuted;
-                    BrowserWindow.getFocusedWindow().send('muted', BrowserWindow.getFocusedWindow().audioMuted);
+                    const win = BrowserWindow.getFocusedWindow();
+                    if (!win) return;
+                    const muted = !win.webContents.isAudioMuted();
+                    win.webContents.setAudioMuted(muted);
+                    win.webContents.send('muted', muted);
                 }
             },
             {
@@ -279,8 +282,11 @@ function createMenu() {
             label: 'Mute Audio (Toggle)',
             accelerator: 'CmdOrCtrl+M',
             click: () => {
-                BrowserWindow.getFocusedWindow().audioMuted = !BrowserWindow.getFocusedWindow().audioMuted;
-                BrowserWindow.getFocusedWindow().send('muted', BrowserWindow.getFocusedWindow().audioMuted);
+                const win = BrowserWindow.getFocusedWindow();
+                if (!win) return;
+                const muted = !win.webContents.isAudioMuted();
+                win.webContents.setAudioMuted(muted);
+                win.webContents.send('muted', muted);
             }
         }));
         fsmenu.append(new MenuItem({
@@ -339,6 +345,19 @@ function createWindow() {
     })
     registerKeys()
     Menu.setApplicationMenu(createMenu());
+    mainWindow.webContents.on('before-input-event', (event, input) => {
+        if (input.type !== 'keyDown' || !(input.control || input.meta)) return;
+        if (input.key === '+' || input.key === '=' || input.code === 'NumpadAdd') {
+            mainWindow.webContents.setZoomLevel(mainWindow.webContents.getZoomLevel() + 0.5);
+            event.preventDefault();
+        } else if (input.key === '-' || input.key === '_' || input.code === 'NumpadSubtract') {
+            mainWindow.webContents.setZoomLevel(mainWindow.webContents.getZoomLevel() - 0.5);
+            event.preventDefault();
+        } else if (input.key === '0' || input.code === 'Numpad0') {
+            mainWindow.webContents.setZoomLevel(0);
+            event.preventDefault();
+        }
+    });
     mainWindow.loadURL(app.isPackaged ? 'https://pixie-hollow.sunrise.games': 'http://localhost');
 }
 
