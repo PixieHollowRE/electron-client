@@ -41,8 +41,6 @@ build:linux:
     paths:
       - node_modules/
       - .cache/
-  before_script:
-    - apt-get update && apt-get install -y --no-install-recommends snapcraft
   script:
     - npm ci --omit=optional
     - npx electron-builder build --linux --x64 --ia32 --publish never
