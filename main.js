@@ -214,6 +214,30 @@ function createMenu() {
                 }
             },
             {
+                label: 'Zoom In',
+                accelerator: 'CmdOrCtrl+Plus',
+                click: () => {
+                    const win = BrowserWindow.getFocusedWindow();
+                    if (win) win.webContents.setZoomLevel(win.webContents.getZoomLevel() + 0.5);
+                }
+            },
+            {
+                label: 'Zoom Out',
+                accelerator: 'CmdOrCtrl+-',
+                click: () => {
+                    const win = BrowserWindow.getFocusedWindow();
+                    if (win) win.webContents.setZoomLevel(win.webContents.getZoomLevel() - 0.5);
+                }
+            },
+            {
+                label: 'Reset Zoom',
+                accelerator: 'CmdOrCtrl+0',
+                click: () => {
+                    const win = BrowserWindow.getFocusedWindow();
+                    if (win) win.webContents.setZoomLevel(0);
+                }
+            },
+            {
                 label: 'Reload Game',
                 click: () => createLoadingScreen()
             }
@@ -257,6 +281,30 @@ function createMenu() {
             click: () => {
                 BrowserWindow.getFocusedWindow().audioMuted = !BrowserWindow.getFocusedWindow().audioMuted;
                 BrowserWindow.getFocusedWindow().send('muted', BrowserWindow.getFocusedWindow().audioMuted);
+            }
+        }));
+        fsmenu.append(new MenuItem({
+            label: 'Zoom In',
+            accelerator: 'CmdOrCtrl+Plus',
+            click: () => {
+                const win = BrowserWindow.getFocusedWindow();
+                if (win) win.webContents.setZoomLevel(win.webContents.getZoomLevel() + 0.5);
+            }
+        }));
+        fsmenu.append(new MenuItem({
+            label: 'Zoom Out',
+            accelerator: 'CmdOrCtrl+-',
+            click: () => {
+                const win = BrowserWindow.getFocusedWindow();
+                if (win) win.webContents.setZoomLevel(win.webContents.getZoomLevel() - 0.5);
+            }
+        }));
+        fsmenu.append(new MenuItem({
+            label: 'Reset Zoom',
+            accelerator: 'CmdOrCtrl+0',
+            click: () => {
+                const win = BrowserWindow.getFocusedWindow();
+                if (win) win.webContents.setZoomLevel(0);
             }
         }));
         fsmenu.append(new MenuItem({
