@@ -43,7 +43,9 @@ build:linux:
       - .cache/
   script:
     - npm ci --omit=optional
-    - npx electron-builder build --linux --x64 --ia32 --publish never
+    - npx electron-builder build --linux deb AppImage --x64 --publish never
+    - npx electron-builder build --linux deb AppImage --ia32 --publish never
+    - npx electron-builder build --linux snap --x64 --publish never
   artifacts:
     name: "$CI_COMMIT_REF_SLUG-linux-$CI_COMMIT_SHORT_SHA"
     paths:
