@@ -11,4 +11,3 @@ updates:
   - dependency-name: "electron"
   - dependency-name: "electron-builder"
   - dependency-name: "electron-updater"
-  - dependency-name: "ini"
