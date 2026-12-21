@@ -1,6 +1,6 @@
 {
 	"name": "sunrisegames",
-	"version": "1.1.4",
+	"version": "1.1.5",
 	"description": "Sunrise Games Downloadable Client",
 	"productName": "Pixie Hollow",
 	"main": "main.js",
@@ -14,9 +14,16 @@
 	"build": {
 		"appId": "net.sunrisegames.client",
 		"npmRebuild": false,
+		"publish": [
+			{
+				"provider": "generic",
+				"url": "https://download.sunrise.games/setups/"
+			}
+		],
 		"mac": {
 			"asar": false,
 			"target": "dmg",
+			"artifactName": "pixie-hollow-setup.${ext}",
 			"category": "public.app-category.games",
 			"icon": "assets/icon_mac.png",
 			"files": [
@@ -41,6 +48,7 @@
 		},
 		"linux": {
 			"asar": false,
+			"artifactName": "pixie-hollow-linux-${arch}.${ext}",
 			"target": [
 				{
 					"target": "deb",
@@ -83,6 +91,7 @@
 		},
 		"win": {
 			"asar": false,
+			"artifactName": "pixie-hollow-setup.${ext}",
 			"target": [
 				{
 					"target": "nsis",
