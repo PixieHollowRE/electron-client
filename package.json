@@ -123,7 +123,7 @@
 	"author": "Sunrise Games <support@sunrise.games> (https://sunrise.games)",
 	"license": "CC0-1.0",
 	"devDependencies": {
-		"electron": "^11.5.0",
+		"electron": "^45.8.2",
 		"electron-builder": "^24.13.3"
 	},
 	"dependencies": {
