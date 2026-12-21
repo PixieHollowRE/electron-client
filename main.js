@@ -85,17 +85,101 @@ app.commandLine.appendSwitch('disable-http-cache');
  * Activates Discord Rich Presence
  * @returns {void}
  */
+const DISCORD_CLIENT_ID = '592845025331642389';
+
+const roomIdToName = {
+    100: 'Cherryblossom Heights',
+    101: 'Springtime Orchard',
+    102: 'Dewdrop Vale',
+    103: 'Neverberry Thicket',
+    104: 'Treetop Bend',
+    105: 'Troop Butterfly Hideout',
+    106: 'Troop Otter Hideout',
+    200: 'Acorn Summit',
+    201: 'Cottonpuff Field',
+    202: 'Maple Tree Hill',
+    203: 'Pumpkin Patch',
+    204: 'Troop Rabbit Hideout',
+    205: 'Troop Turtle Hideout',
+    300: 'Evergreen Overlook',
+    301: 'Snowcap Glade',
+    302: 'Chilly Falls',
+    303: 'Ice Palace',
+    304: 'Frosted Forest',
+    400: 'Palm Tree Cove',
+    401: 'Sunflower Gully',
+    402: 'Neverfruit Grove',
+    403: 'Mermaid Grotto',
+    404: 'Troop Glowworm Hideout',
+    500: 'Havendish Square',
+    501: 'Fairy Tale Theater',
+    502: 'The Ballroom',
+    503: 'The Tearoom',
+    504: "Lizzy's House",
+    505: 'Fairy Coliseum',
+    800: "Fawn's Hideout",
+    801: "Iridessa's Glade",
+    802: "Rosetta's Garden",
+    803: "Silvermist's Grotto",
+    804: "Tinker's Nook",
+    805: "Kit's Place",
+    806: "Elixa's Hospital",
+    807: 'Pixie Dust Mill',
+    808: "Marina's Place",
+    1200: 'Pixie Postings',
+    1201: 'Pixie Postings Construction',
+    50001: 'Firefly Light-Up',
+    50002: 'Bubble Bounce',
+    50007: 'Water Web',
+    50008: 'Harvest Hustle',
+    50009: 'Petal Pickup',
+    50010: 'Fairy Fireworks',
+    50011: 'Snowflake Sweep',
+    50014: 'Tinker Toss',
+    50015: 'Snowy Lullaby',
+    50043: 'Seed Sorting',
+    50044: 'First Flight',
+    50045: 'Butterfly Painter',
+    50046: "Vidia's Daily Spin",
+    50047: 'Pinecone Pop',
+    50048: 'Light Pipe',
+    50049: 'Gem Juggle',
+    100000: "Bobbin's Tailoring",
+    100001: "Mendy's Tailoring",
+    100002: "Dulcie's Baking",
+    100003: "Copper's Tinkering"
+};
+
+const IMAGE_URL_BASE = 'https://pixie-hollow.sunrise.games/franchise/fairies/pixie-hollow/img/rich-presence/';
+
+function getZoneImageUrl(zoneId) {
+    const zoneName = roomIdToName[zoneId];
+    if (!zoneName) return null;
+    const slug = zoneName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+    return IMAGE_URL_BASE + slug + '.jpg';
+}
+
 let rpc;
+let discordReady = false;
+let currentZoneId = null;
+let currentFairyName = '';
+let lastPresenceKey = '';
+
 function activateRPC() {
-    DiscordRPC.register('830823841516879892');
+    DiscordRPC.register(DISCORD_CLIENT_ID);
     rpc = new DiscordRPC.Client({
         transport: 'ipc'
     });
     rpc.on('ready', () => {
+        discordReady = true;
+        lastPresenceKey = '';
         setDiscordPresence();
     });
+    rpc.on('disconnected', () => {
+        discordReady = false;
+    });
     rpc.login({
-        clientId: '592845025331642389'
+        clientId: DISCORD_CLIENT_ID
     }).catch(console.error);
 }
 
@@ -104,31 +188,58 @@ function loadPage(webPage) {
     setDiscordPresence();
 }
 
-function setDiscordPresence() {
-    rpc.setActivity({
-        details: 'Pixie Hollow',
-        state: 'Exploring Pixie Hollow', // 'Logging in...',
+function buildDiscordActivity() {
+    const zoneId = currentZoneId !== null ? Number(currentZoneId) : null;
+    let zoneName = 'Exploring Pixie Hollow';
+
+    if (zoneId !== null && !isNaN(zoneId)) {
+        if (roomIdToName[zoneId]) {
+            zoneName = roomIdToName[zoneId];
+        } else if (zoneId >= 1000000000) {
+            zoneName = "A Fairy's Home";
+        } else if (zoneId >= 700 && zoneId <= 799) {
+            zoneName = 'Home Preview';
+        }
+    }
+
+    const fairyName = String(currentFairyName || '').trim();
+    const largeImageKey = (zoneId !== null && getZoneImageUrl(zoneId)) || IMAGE_URL_BASE + 'pixie-hollow.jpg';
+    const activity = {
+        details: (fairyName || 'Exploring Pixie Hollow').slice(0, 128),
         startTimestamp,
-        largeImageKey: 'pixie-hollow',
-        buttons: buttons
-    }).catch(console.error);
+        largeImageKey,
+        largeImageText: 'Pixie Hollow',
+        buttons
+    };
+
+    if (zoneId !== null || fairyName) {
+        activity.state = zoneName.slice(0, 128);
+    }
+
+    return activity;
+}
+
+function setDiscordPresence() {
+    if (!rpc || !discordReady) return;
+
+    const activity = buildDiscordActivity();
+    const presenceKey = [activity.details, activity.state || '', activity.largeImageKey, activity.largeImageText].join('\n');
+    if (presenceKey === lastPresenceKey) return;
+
+    lastPresenceKey = presenceKey;
+    rpc.setActivity(activity).catch(console.error);
 }
 
 function setupZonePresence(zoneId, fairyName) {
-    var roomIdToName = {
+    if (zoneId !== null && zoneId !== undefined && zoneId !== '') {
+        currentZoneId = zoneId;
     }
 
-    var roomIdToImage = {
+    if (typeof fairyName === 'string') {
+        currentFairyName = fairyName;
     }
 
-    rpc.setActivity({
-        details: fairyName,
-        state: roomIdToName[zoneId] || 'Exploring Pixie Hollow',
-        startTimestamp,
-        largeImageKey: roomIdToImage[zoneId] || 'pixie-hollow',
-        largeImageText: 'Pixie Hollow',
-        buttons: buttons
-    }).catch(console.error);
+    setDiscordPresence();
 }
 
 /**
@@ -468,6 +579,6 @@ ipcMain.on('load:data', (event, mute, theme) => {
  */
 
 // Discord Rich Presence
-ipcMain.on('setDiscordZone', function (event, zoneId, penguinName) {
-    setupZonePresence(zoneId, penguinName);
+ipcMain.on('setDiscordZone', function (event, zoneId, fairyName) {
+    setupZonePresence(zoneId, fairyName);
 });

@@ -10,6 +10,10 @@ ipcRenderer.on('theme', (event, data) => {
 	localStorage.theme = data;
 });
 
+window.setDiscordZone = function (zoneId, fairyName) {
+	ipcRenderer.send('setDiscordZone', zoneId, fairyName);
+};
+
 window.addEventListener('load', (event) => {
 });
 
