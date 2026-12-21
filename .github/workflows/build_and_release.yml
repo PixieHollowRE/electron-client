@@ -1,51 +1,111 @@
-name: Build/release
+name: Build
 
 on:
   workflow_dispatch:
   push:
+    branches:
+      - main
     tags:
-    - '*'
+      - '*'
 
 env:
-  NODE_OPTIONS: '--max_old_space_size=4096'
-  DEBUG: 'electron-builder'
+  npm_config_build_from_source: "false"
 
 jobs:
-  release:
-    runs-on: ${{ matrix.os }}
-
-    strategy:
-      matrix:
-        os: [macos-latest, ubuntu-latest, windows-latest]
+  build-windows:
+    runs-on: windows-latest
 
     steps:
-      - name: Check out Git repository
-        uses: actions/checkout@v1
+      - uses: actions/checkout@v4
 
-      - name: Install Node.js, NPM and Yarn
-        uses: actions/setup-node@v1
+      - uses: actions/setup-node@v4
         with:
-          node-version: 14
+          node-version: 16
+          cache: npm
 
-      - name: Install Snapcraft
-        uses: samuelmeuli/action-snapcraft@v1.2.0
-        # Only install Snapcraft on Ubuntu
-        if: startsWith(matrix.os, 'ubuntu')
+      - run: npm ci --omit=optional
+
+      - run: npx electron-builder build --win --x64 --ia32 --publish never
+
+      - uses: actions/upload-artifact@v4
         with:
-          # Log in to Snap Store
-           snapcraft_token: ${{ secrets.snapcraft_token }}
+          name: pixie-hollow-windows
+          path: |
+            dist/*.exe
+            dist/*.exe.blockmap
+            dist/latest.yml
 
-      - name: Install Multipass
-        if: startsWith(matrix.os, 'ubuntu')
-        run: sudo snap install multipass
+  build-linux-x64:
+    runs-on: namespace-profile-sunrise-linux
 
-      - name: Build/release Electron app
-        uses: samuelmeuli/action-electron-builder@v1.6.0
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
         with:
-          # GitHub token, automatically provided to the action
-          # (No need to define this secret in the repo settings)
-          github_token: ${{ secrets.github_token }}
+          node-version: 16
+          cache: npm
 
-          # If the commit is tagged with a version (e.g. "v1.0.0"),
-          # release the app after building
-          release: ${{ startsWith(github.ref, 'refs/tags/v') }}
+      - run: npm ci --omit=optional
+
+      - run: npx electron-builder build --linux deb AppImage --x64 --publish never
+
+      - run: npx electron-builder build --linux snap --x64 --publish never
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pixie-hollow-linux-x64
+          path: |
+            dist/*.deb
+            dist/*.AppImage
+            dist/*.snap
+
+  build-linux-ia32:
+    runs-on: namespace-profile-sunrise-linux
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 16
+          cache: npm
+
+      - run: npm ci --omit=optional
+
+      - run: npx electron-builder build --linux deb AppImage --ia32 --publish never
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pixie-hollow-linux-ia32
+          path: |
+            dist/*.deb
+            dist/*.AppImage
+
+  build-macos:
+    runs-on: macos-latest
+
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: "false"
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 16
+          cache: npm
+
+      - run: npm ci --omit=optional
+
+      - run: npm install --no-save --ignore-scripts dmg-license
+
+      - run: npx electron-builder build --mac --x64 --publish never
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pixie-hollow-macos
+          path: |
+            dist/*.dmg
+            dist/*.dmg.blockmap
+            dist/latest-mac.yml
