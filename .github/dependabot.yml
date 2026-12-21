@@ -10,6 +10,5 @@ updates:
   ignore:
   - dependency-name: "electron"
   - dependency-name: "electron-builder"
-    update-types: ["version-update:semver-major"]
   - dependency-name: "electron-updater"
-    update-types: ["version-update:semver-major"]
+  - dependency-name: "ini"
