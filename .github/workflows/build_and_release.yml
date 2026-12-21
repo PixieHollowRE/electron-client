@@ -83,7 +83,7 @@ jobs:
             dist/*.AppImage
 
   build-macos:
-    runs-on: macos-latest
+    runs-on: namespace-profile-sunrise-darwin
 
     env:
       CSC_IDENTITY_AUTO_DISCOVERY: "false"
