@@ -31,27 +31,50 @@ build:win:
     - if: '$CI_PIPELINE_SOURCE == "web"'
     - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
 
-build:linux:
+build:linux:x64:
   stage: build
   image: electronuserland/builder:16
   tags:
     - saas-linux-medium-amd64
   cache:
-    key: "linux-$CI_COMMIT_REF_SLUG"
+    key: "linux-x64-$CI_COMMIT_REF_SLUG"
     paths:
       - node_modules/
       - .cache/
   script:
     - npm ci --omit=optional
     - npx electron-builder build --linux deb AppImage --x64 --publish never
-    - npx electron-builder build --linux deb AppImage --ia32 --publish never
     - npx electron-builder build --linux snap --x64 --publish never
   artifacts:
-    name: "$CI_COMMIT_REF_SLUG-linux-$CI_COMMIT_SHORT_SHA"
+    name: "$CI_COMMIT_REF_SLUG-linux-x64-$CI_COMMIT_SHORT_SHA"
     paths:
       - dist/*.deb
       - dist/*.AppImage
       - dist/*.snap
+    expire_in: 30 days
+  rules:
+    - if: '$CI_COMMIT_TAG'
+    - if: '$CI_PIPELINE_SOURCE == "web"'
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+
+build:linux:ia32:
+  stage: build
+  image: electronuserland/builder:16
+  tags:
+    - saas-linux-medium-amd64
+  cache:
+    key: "linux-ia32-$CI_COMMIT_REF_SLUG"
+    paths:
+      - node_modules/
+      - .cache/
+  script:
+    - npm ci --omit=optional
+    - npx electron-builder build --linux deb AppImage --ia32 --publish never
+  artifacts:
+    name: "$CI_COMMIT_REF_SLUG-linux-ia32-$CI_COMMIT_SHORT_SHA"
+    paths:
+      - dist/*.deb
+      - dist/*.AppImage
     expire_in: 30 days
   rules:
     - if: '$CI_COMMIT_TAG'
