@@ -142,7 +142,7 @@ const roomIdToName = {
     50045: 'Butterfly Painter',
     50046: "Vidia's Daily Spin",
     50047: 'Pinecone Pop',
-    50048: 'Light Pipe',
+    50048: 'Sunbeam Bend',
     50049: 'Gem Juggle',
     100000: "Bobbin's Tailoring",
     100001: "Mendy's Tailoring",
