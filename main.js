@@ -31,8 +31,9 @@ Based off the Coastal Freeze client.`;
 
 const startTimestamp = new Date();
 
-const registerURL = 'https://pixie-hollow.sunrise.games/franchise/fairies/pixie-hollow/membership/registration.html';
-const accountManagerURL = 'https://pixie-hollow.sunrise.games/fairies/pixie-hollow/membership/account-manager.html';
+const baseURL = app.isPackaged ? 'https://pixie-hollow.sunrise.games' : 'http://localhost';
+const registerURL = baseURL + '/franchise/fairies/pixie-hollow/membership/registration.html';
+const accountManagerURL = baseURL + '/fairies/pixie-hollow/membership/account-manager.html';
 
 const buttons = [
     { label: 'Discord', url: 'https://discord.gg/3M5SwEybWW' }
@@ -495,7 +496,7 @@ function createWindow() {
             event.preventDefault();
         }
     });
-    mainWindow.loadURL(app.isPackaged ? 'https://pixie-hollow.sunrise.games': 'http://localhost');
+    mainWindow.loadURL(baseURL);
 }
 
 /**
